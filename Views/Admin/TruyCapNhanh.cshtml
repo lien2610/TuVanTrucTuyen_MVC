@@ -1,0 +1,118 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    var isAjax = Context.Request.Headers["X-Requested-With"] == "XMLHttpRequest";
+    Layout = isAjax ? null : "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+<style>
+    .quick-access-card h2 {
+        text-align: center;
+    }
+
+    .quick-box-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap:20px; /* Khoảng cách giữa các box */
+        justify-content: space-between;
+        margin: 60px 40px 0 40px; /* Top 20px, left & right 30px, bottom 0 */
+    }
+
+    .quick-box-link {
+        flex: 1 1 calc(50% - 10px); /* 2 box mỗi hàng, trừ 20px chia đôi */
+        text-decoration: none;
+    }
+    .quick-box {
+        background-color: white;
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        padding: 20px;
+        text-align: center;
+        transition: 0.3s;
+        cursor: pointer;
+        height: 100%;
+        color: #333;
+    }
+
+    .quick-box:hover {
+        background-color: #DCFCFF;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    .quick-box i {
+        font-size: 3rem;
+        margin-bottom: 20px;
+    }
+
+    .quick-box h5 {
+        margin-top: 0;
+    }
+    
+    .icon-nguoidung {
+        color: #42a5f5; /* xanh dương */
+    }
+
+    .icon-chuyengia {
+        color: #66bb6a; /* xanh lá */
+    }
+
+    .icon-dichvu {
+        color: #ffa726; /* cam */
+    }
+
+    .icon-hotro {
+        color: #ef5350; /* đỏ */
+    }
+
+</style>
+
+<div class="quick-access-card">
+    <h2 class="mb-3">TRUY CẬP NHANH</h2>
+
+    <div class="quick-box-container">
+        <a href="/Admin/QuanLyNguoiDung" class="quick-box-link ajax-link">
+            <div class="quick-box">
+                <i class="fas fa-users icon-nguoidung"></i>
+                <h5>Quản lý người dùng</h5>
+            </div>
+        </a>
+        <a href="/Admin/QuanLyChuyenGia" class="quick-box-link ajax-link">
+            <div class="quick-box">
+                <i class="fa-solid fa-user-tie icon-chuyengia"></i>
+                <h5>Quản lý chuyên gia</h5>
+            </div>
+        </a>
+        <a href="/Admin/QuanLyDichVu" class="quick-box-link ajax-link">
+            <div class="quick-box">
+                <i class="fa-regular fa-rectangle-list icon-dichvu"></i>
+                <h5>Quản lý dịch vụ</h5>
+            </div>
+        </a>
+        <a href="/Admin/HoTroKhachHang" class="quick-box-link ajax-link">
+            <div class="quick-box">
+                <i class="fa-solid fa-headset icon-hotro"></i>
+                <h5>Hỗ trợ khách hàng</h5>
+            </div>
+        </a>
+    </div> 
+</div>
+<script>
+    $(document).ready(function () {
+        $(document).on('click', '.ajax-link', function (e) {
+            e.preventDefault();
+
+            // Lấy url từ data-url hoặc href (ưu tiên data-url nếu có)
+            const url = $(this).data('url') || $(this).attr('href');
+
+            if (url) {
+                $('#main-content').html('<div class="text-center p-5"><div class="spinner-border" role="status"></div></div>');
+
+                $.get(url, function (data) {
+                    $('#main-content').html(data);
+                }).fail(function () {
+                    $('#main-content').html('<div class="alert alert-danger">Lỗi tải nội dung.</div>');
+                });
+            }
+        });
+    });
+</script>

@@ -1,0 +1,102 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@model TuVanTrucTuyen.Models.DichVu
+@{
+    var isAjax = Context.Request.Headers["X-Requested-With"] == "XMLHttpRequest";
+    Layout = isAjax ? null : "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<style>
+    .edit-user-container {
+        max-width: 600px;
+        margin: 40px auto;
+        background-color: #f9f9f9;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+        .edit-user-container h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        .edit-user-container label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #444;
+        }
+
+        .edit-user-container input,
+        .edit-user-container textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        .edit-user-container textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .edit-user-container button {
+     
+            padding: 12px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+            .edit-user-container button:hover {
+                background-color: #0069d9;
+            }
+
+    .form-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 20px;
+    }
+</style>
+
+<div class="edit-user-container">
+    <h2>Thêm dịch vụ</h2>
+
+    <form asp-action="ThemDichVu" method="post">
+        <div class="form-group">
+            <label asp-for="TenDichVu" class="control-label"></label>
+            <input asp-for="TenDichVu" class="form-control" />
+            <span asp-validation-for="TenDichVu" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="MoTa" class="control-label"></label>
+            <textarea asp-for="MoTa" class="form-control"></textarea>
+            <span asp-validation-for="MoTa" class="text-danger"></span>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-sm">Lưu</button>
+            <a asp-action="QuanLyDichVu" class="btn btn-secondary btn-sm">Quay lại</a>
+            <!--<button type="button" class="btn btn-secondary btn-sm" onclick="location.href='@*@Url.Action("QuanLyDichVu")'"*@>Quay lại</button>
+            -->
+        </div>
+    </form>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,159 @@
+is_global = true
+build_property.TargetFramework = net8.0
+build_property.TargetFramework = net8.0
+build_property.TargetPlatformMinVersion = 
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = TuVanTrucTuyen
+build_property.RootNamespace = TuVanTrucTuyen
+build_property.ProjectDir = C:\Users\Kim Lien\Documents\Zalo Received Files\TuVanTrucTuyen (2)\TuVanTrucTuyen\TuVanTrucTuyen\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 8.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = C:\Users\Kim Lien\Documents\Zalo Received Files\TuVanTrucTuyen (2)\TuVanTrucTuyen\TuVanTrucTuyen
+build_property._RazorSourceGeneratorDebug = 
+
+[C:/Users/Kim Lien/Documents/Zalo Received Files/TuVanTrucTuyen (2)/TuVanTrucTuyen/TuVanTrucTuyen/Views/Admin/HoTroKhachHang.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cSG9Ucm9LaGFjaEhhbmcuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Kim Lien/Documents/Zalo Received Files/TuVanTrucTuyen (2)/TuVanTrucTuyen/TuVanTrucTuyen/Views/Admin/QLChuyenGia/ChinhSuaChuyenGia.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cUUxDaHV5ZW5HaWFcQ2hpbmhTdWFDaHV5ZW5HaWEuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Kim Lien/Documents/Zalo Received Files/TuVanTrucTuyen (2)/TuVanTrucTuyen/TuVanTrucTuyen/Views/Admin/QLChuyenGia/QuanLyChuyenGia.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cUUxDaHV5ZW5HaWFcUXVhbkx5Q2h1eWVuR2lhLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Kim Lien/Documents/Zalo Received Files/TuVanTrucTuyen (2)/TuVanTrucTuyen/TuVanTrucTuyen/Views/Admin/QLChuyenGia/ThemChuyenGia.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cUUxDaHV5ZW5HaWFcVGhlbUNodXllbkdpYS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Kim Lien/Documents/Zalo Received Files/TuVanTrucTuyen (2)/TuVanTrucTuyen/TuVanTrucTuyen/Views/Admin/QLDichVu/ChinhSuaDichVu.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cUUxEaWNoVnVcQ2hpbmhTdWFEaWNoVnUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Kim Lien/Documents/Zalo Received Files/TuVanTrucTuyen (2)/TuVanTrucTuyen/TuVanTrucTuyen/Views/Admin/QLDichVu/ChiTietDichVu.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cUUxEaWNoVnVcQ2hpVGlldERpY2hWdS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Kim Lien/Documents/Zalo Received Files/TuVanTrucTuyen (2)/TuVanTrucTuyen/TuVanTrucTuyen/Views/Admin/QLDichVu/QuanLyDichVu.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cUUxEaWNoVnVcUXVhbkx5RGljaFZ1LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Kim Lien/Documents/Zalo Received Files/TuVanTrucTuyen (2)/TuVanTrucTuyen/TuVanTrucTuyen/Views/Admin/QLDichVu/ThemDichVu.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cUUxEaWNoVnVcVGhlbURpY2hWdS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Kim Lien/Documents/Zalo Received Files/TuVanTrucTuyen (2)/TuVanTrucTuyen/TuVanTrucTuyen/Views/Admin/QLNguoiDung/ChinhSuaNguoiDung.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cUUxOZ3VvaUR1bmdcQ2hpbmhTdWFOZ3VvaUR1bmcuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Kim Lien/Documents/Zalo Received Files/TuVanTrucTuyen (2)/TuVanTrucTuyen/TuVanTrucTuyen/Views/Admin/QLNguoiDung/ChiTietNguoiDung.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cUUxOZ3VvaUR1bmdcQ2hpVGlldE5ndW9pRHVuZy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Kim Lien/Documents/Zalo Received Files/TuVanTrucTuyen (2)/TuVanTrucTuyen/TuVanTrucTuyen/Views/Admin/QLNguoiDung/QuanLyNguoiDung.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cUUxOZ3VvaUR1bmdcUXVhbkx5Tmd1b2lEdW5nLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Kim Lien/Documents/Zalo Received Files/TuVanTrucTuyen (2)/TuVanTrucTuyen/TuVanTrucTuyen/Views/Admin/QLNguoiDung/ThemNguoiDung.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cUUxOZ3VvaUR1bmdcVGhlbU5ndW9pRHVuZy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Kim Lien/Documents/Zalo Received Files/TuVanTrucTuyen (2)/TuVanTrucTuyen/TuVanTrucTuyen/Views/Admin/QLNguoiDung/XoaNguoiDung.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cUUxOZ3VvaUR1bmdcWG9hTmd1b2lEdW5nLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Kim Lien/Documents/Zalo Received Files/TuVanTrucTuyen (2)/TuVanTrucTuyen/TuVanTrucTuyen/Views/Admin/TruyCapNhanh.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cVHJ1eUNhcE5oYW5oLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Kim Lien/Documents/Zalo Received Files/TuVanTrucTuyen (2)/TuVanTrucTuyen/TuVanTrucTuyen/Views/ChuyenGia/ChiTietChuyenGia.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2h1eWVuR2lhXENoaVRpZXRDaHV5ZW5HaWEuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Kim Lien/Documents/Zalo Received Files/TuVanTrucTuyen (2)/TuVanTrucTuyen/TuVanTrucTuyen/Views/ChuyenGia/DatLich.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2h1eWVuR2lhXERhdExpY2guY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Kim Lien/Documents/Zalo Received Files/TuVanTrucTuyen (2)/TuVanTrucTuyen/TuVanTrucTuyen/Views/ChuyenGia/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2h1eWVuR2lhXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Kim Lien/Documents/Zalo Received Files/TuVanTrucTuyen (2)/TuVanTrucTuyen/TuVanTrucTuyen/Views/DanhGia/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGFuaEdpYVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Kim Lien/Documents/Zalo Received Files/TuVanTrucTuyen (2)/TuVanTrucTuyen/TuVanTrucTuyen/Views/Home/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Kim Lien/Documents/Zalo Received Files/TuVanTrucTuyen (2)/TuVanTrucTuyen/TuVanTrucTuyen/Views/Home/Privacy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Kim Lien/Documents/Zalo Received Files/TuVanTrucTuyen (2)/TuVanTrucTuyen/TuVanTrucTuyen/Views/HoTroKhachHang/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9Ucm9LaGFjaEhhbmdcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Kim Lien/Documents/Zalo Received Files/TuVanTrucTuyen (2)/TuVanTrucTuyen/TuVanTrucTuyen/Views/NguoiDung/CapNhatThongTin.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTmd1b2lEdW5nXENhcE5oYXRUaG9uZ1Rpbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Kim Lien/Documents/Zalo Received Files/TuVanTrucTuyen (2)/TuVanTrucTuyen/TuVanTrucTuyen/Views/NguoiDung/DangKy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTmd1b2lEdW5nXERhbmdLeS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Kim Lien/Documents/Zalo Received Files/TuVanTrucTuyen (2)/TuVanTrucTuyen/TuVanTrucTuyen/Views/NguoiDung/DangNhap.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTmd1b2lEdW5nXERhbmdOaGFwLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Kim Lien/Documents/Zalo Received Files/TuVanTrucTuyen (2)/TuVanTrucTuyen/TuVanTrucTuyen/Views/NguoiDung/DanhSachNguoiDung.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTmd1b2lEdW5nXERhbmhTYWNoTmd1b2lEdW5nLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Kim Lien/Documents/Zalo Received Files/TuVanTrucTuyen (2)/TuVanTrucTuyen/TuVanTrucTuyen/Views/NguoiDung/DanhSachNguoiDung2.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTmd1b2lEdW5nXERhbmhTYWNoTmd1b2lEdW5nMi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Kim Lien/Documents/Zalo Received Files/TuVanTrucTuyen (2)/TuVanTrucTuyen/TuVanTrucTuyen/Views/NguoiDung/TrangCaNhan.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTmd1b2lEdW5nXFRyYW5nQ2FOaGFuLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Kim Lien/Documents/Zalo Received Files/TuVanTrucTuyen (2)/TuVanTrucTuyen/TuVanTrucTuyen/Views/Shared/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Kim Lien/Documents/Zalo Received Files/TuVanTrucTuyen (2)/TuVanTrucTuyen/TuVanTrucTuyen/Views/Shared/_LayoutAdmin.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXRBZG1pbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Kim Lien/Documents/Zalo Received Files/TuVanTrucTuyen (2)/TuVanTrucTuyen/TuVanTrucTuyen/Views/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Kim Lien/Documents/Zalo Received Files/TuVanTrucTuyen (2)/TuVanTrucTuyen/TuVanTrucTuyen/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Kim Lien/Documents/Zalo Received Files/TuVanTrucTuyen (2)/TuVanTrucTuyen/TuVanTrucTuyen/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Kim Lien/Documents/Zalo Received Files/TuVanTrucTuyen (2)/TuVanTrucTuyen/TuVanTrucTuyen/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-09ohxz18q6

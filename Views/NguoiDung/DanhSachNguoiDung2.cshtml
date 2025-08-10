@@ -1,0 +1,272 @@
+@{
+    var currentUser = Context.Session.GetString("NguoiDungVaiTro");
+    var isAdmin = currentUser == "Admin";
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thêm Người Dùng Mới</title>
+    <style>
+        .user-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .user-card {
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            background-color: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s;
+        }
+
+        .user-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .user-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        .modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.4);
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 5% auto;
+    padding: 20px;
+    border: 1px solid #ccc;
+    width: 90%;
+    max-width: 600px;
+    border-radius: 10px;
+    position: relative;
+}
+
+.close {
+    color: #aaa;
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close:hover,
+.close:focus {
+    color: red;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+
+        @@media (max-width: 768px) {
+            .user-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="user-grid">
+        @foreach (var nd in Model)
+        {
+            <div class="user-card" id="user-card-@nd.MaNguoiDung">
+                <h4>@nd.Ten</h4>
+                <p><strong>Mã người dùng:</strong> @nd.MaNguoiDung</p>
+                <p><strong>Vai trò:</strong> @nd.VaiTro</p>
+                <p><strong>SĐT:</strong> @nd.SDT</p>
+                <p><strong>Email:</strong> @nd.Email</p>
+                <p><strong>Mật khẩu:</strong> @nd.MatKhau</p>
+                <p><strong>Mô tả:</strong> @nd.MoTa</p>
+                <p><strong>VerifyKey:</strong> @nd.VerifyKey</p>
+
+                @if (!string.IsNullOrEmpty(nd.AnhDaiDien))
+                {
+                    <img src="~/Image/@nd.AnhDaiDien" alt="Ảnh đại diện của @nd.Ten" />
+                }
+
+                @if (isAdmin)
+                {
+                    <div>
+                        <button onclick="editUser(@nd.MaNguoiDung)" class="btn btn-warning">Sửa</button>
+                        <button onclick="deleteUser(@nd.MaNguoiDung)" class="btn btn-danger">Xóa</button>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+
+
+    <!-- Modal Popup -->
+<div id="user-modal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h4 id="form-title">Thêm người dùng mới</h4>
+        <form id="form-nguoi-dung" method="post" enctype="multipart/form-data">
+            <input type="hidden" name="MaNguoiDung" id="MaNguoiDung" />
+            <input name="Ten" class="form-control mb-2" placeholder="Tên người dùng" required />
+            <input name="SDT" class="form-control mb-2" placeholder="Số điện thoại" type="tel" required />
+            <input name="Email" class="form-control mb-2" placeholder="Email" type="email" required />
+            <input name="Password" class="form-control mb-2" placeholder="Mật khẩu" type="password" />
+            <input name="ConfirmPassword" class="form-control mb-2" placeholder="Nhập lại mật khẩu" type="password" />
+            <textarea name="MoTa" class="form-control mb-2" placeholder="Mô tả" required></textarea>
+            <input type="file" name="Avatar" class="form-control mb-2" />
+            <div id="avatar-path" class="form-control mb-2" style="display:none;"></div>
+            <input name="VerifyKey" class="form-control mb-2" placeholder="VerifyKey" required />
+            <button type="submit" class="btn btn-success" id="btn-submit">Thêm</button>
+        </form>
+        <div id="tb-them-nguoi-dung" class="mt-2 text-success" style="display:none;"></div>
+    </div>
+</div>
+
+@if (isAdmin)
+{
+    <button class="btn btn-primary" onclick="openModal()">+ Thêm người dùng mới</button>
+}
+
+    <script>
+        document.getElementById("form-nguoi-dung").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const form = e.target;
+    const formData = new FormData(form);
+    const maNguoiDung = form.querySelector("#MaNguoiDung").value;
+    const isEdit = maNguoiDung && maNguoiDung.trim() !== "";
+
+    const actionUrl = isEdit
+        ? '@Url.Action("SuaNguoiDungAjax", "NguoiDung")'
+        : '@Url.Action("ThemNguoiDungAjax", "NguoiDung")';
+
+    fetch(actionUrl, {
+        method: 'POST',
+        body: formData
+    })
+    .then(res => res.json())
+    .then(result => {
+        const messageBox = document.getElementById("tb-them-nguoi-dung");
+        messageBox.textContent = result.message;
+        messageBox.style.color = result.success ? "green" : "red";
+        messageBox.style.display = "block";
+
+        if (result.success) {
+            form.reset();
+            document.getElementById("form-title").innerText = "Thêm người dùng mới";
+            document.getElementById("btn-submit").innerText = "Thêm";
+            document.getElementById("avatar-path").style.display = "none";
+            setTimeout(() => { location.reload(); }, 1500);
+        }
+    })
+    .catch(error => {
+        alert("Lỗi gửi yêu cầu: " + error.message);
+    });
+});
+
+function editUser(userId) {
+    fetch('@Url.Action("GetUserDetails", "NguoiDung")' + '?userId=' + userId)
+        .then(res => res.json())
+        .then(user => {
+            if (user) {
+                openModal(); // ← Mở modal ở đây
+                document.getElementById('form-title').innerText = "Cập nhật thông tin người dùng";
+                document.getElementById('btn-submit').innerText = "Cập nhật";
+                document.getElementById('MaNguoiDung').value = user.maNguoiDung;
+                document.querySelector("input[name='Ten']").value = user.ten;
+                document.querySelector("input[name='SDT']").value = user.sdt;
+                document.querySelector("input[name='Email']").value = user.email;
+                document.querySelector("textarea[name='MoTa']").value = user.moTa;
+                document.querySelector("input[name='VerifyKey']").value = user.verifyKey;
+
+                if (user.avatar) {
+                    const avatarPath = document.getElementById("avatar-path");
+                    avatarPath.innerText = 'Ảnh hiện tại: ' + user.avatar;
+                    avatarPath.style.display = 'block';
+                }
+            } else {
+                alert("Không tìm thấy người dùng!");
+            }
+        })
+        .catch(error => {
+            alert("Lỗi khi lấy thông tin người dùng: " + error.message);
+        });
+}
+
+        function deleteUser(userId) {
+        alert("Đang xóa người dùng với ID: " + userId); // Kiểm tra ID
+        if (confirm("Bạn có chắc chắn muốn xóa người dùng này?")) {
+            // Tạo dữ liệu gửi đi dạng form-urlencoded
+            const data = new URLSearchParams();
+            data.append("maNguoiDung", userId); // tên tham số giống trong controller
+
+            // Gửi yêu cầu POST tới controller
+            fetch('@Url.Action("XoaNguoiDung", "NguoiDung")', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                },
+                body: data
+            })
+            .then(res => res.json())
+            .then(result => {
+                if (result.success) {
+                    const userCard = document.querySelector(`#user-${userId}`);
+                    if (userCard) {
+                        userCard.remove();
+                    }
+                    alert("Người dùng đã được xóa thành công.");
+                    location.reload(); // ⬅️ Tự động reload trang
+                } else {
+                    alert("Xóa người dùng thất bại: " + result.message);
+                }
+            })
+            .catch(error => {
+                alert("Lỗi gửi yêu cầu: " + error.message);
+            });
+        }
+    }
+
+    function openModal() {
+    document.getElementById("user-modal").style.display = "block";
+}
+
+function closeModal() {
+    document.getElementById("user-modal").style.display = "none";
+    document.getElementById("form-nguoi-dung").reset();
+    document.getElementById("form-title").innerText = "Thêm người dùng mới";
+    document.getElementById("btn-submit").innerText = "Thêm";
+    document.getElementById("avatar-path").style.display = "none";
+    document.getElementById("MaNguoiDung").value = "";
+}
+
+window.onclick = function (event) {
+    const modal = document.getElementById("user-modal");
+    if (event.target == modal) {
+        closeModal();
+    }
+}
+
+    </script>
+</body>
+</html>

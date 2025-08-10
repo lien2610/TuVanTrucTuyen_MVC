@@ -1,0 +1,159 @@
+﻿@using TuVanTrucTuyen.Models
+
+@model IEnumerable<TuVanTrucTuyen.Models.ChuyenGia>
+
+@{
+    ViewData["Title"] = "Danh sách chuyên gia";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var dichVus = ViewBag.DichVus as List<DichVu>;
+}
+
+<style>
+    .search-container {
+        display: flex;
+        justify-content: start;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 15px;
+        flex-wrap: wrap;
+    }
+
+    .search-box, .dropdown-box {
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+
+    .search-button {
+        background-color: black;
+        color: white;
+        padding: 8px 12px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    .expert-list {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .expert-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+    }
+
+    .expert-info {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .expert-image img {
+        width: 100px;
+        height: 100px;
+        border-radius: 8px;
+    }
+
+    .expert-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .btn {
+        padding: 10px 15px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        text-decoration: none;
+        text-align: center;
+    }
+
+    .btn-book, .btn-detail {
+        background-color: black;
+        color: white;
+    }
+
+    .btn-book:hover, .btn-detail:hover {
+        background-color: #333;
+        color: white;
+    }
+
+    @@media (max-width: 768px) {
+        .expert-item {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .expert-info {
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .expert-actions {
+            flex-direction: row;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .btn {
+            flex: 1;
+        }
+    }
+</style>
+
+<div class="container">
+    <h2>Danh Sách Chuyên Gia</h2>
+
+    <div class="search-container">
+       <form method="get" action="@Url.Action("Index")">
+    <input type="text" name="searchString" class="search-box" placeholder="Tìm kiếm chuyên gia..." value="@Context.Request.Query["searchString"]" />
+
+            <select name="maDichVu" class="dropdown-box" onchange="this.form.submit()">
+                <option value="">Tất cả dịch vụ</option>
+                @foreach (var dv in dichVus)
+                {
+                    if (ViewBag.SelectedDichVu == dv.MaDichVu)
+                    {
+                        <option value="@dv.MaDichVu" selected>@dv.TenDichVu</option>
+                    }
+                    else
+                    {
+                        <option value="@dv.MaDichVu">@dv.TenDichVu</option>
+                    }
+                }
+            </select>
+</form>
+
+    </div>
+
+    <div class="expert-list">
+        @foreach (var chuyenGia in Model)
+        {
+            <div class="expert-item">
+                <div class="expert-info">
+                    <div class="expert-image">
+                        <img src="~/Image/@chuyenGia.NguoiDung.AnhDaiDien" alt="Ảnh chuyên gia">
+                    </div>
+                    <div class="expert-details">
+                        <strong>@chuyenGia.NguoiDung.Ten</strong>
+                        <p>Kinh nghiệm: @chuyenGia.KinhNghiem</p>
+                        <p>Dịch vụ: @chuyenGia.DichVu?.TenDichVu</p>
+                        <p>Giá: @chuyenGia.PhiTuVan VNĐ</p>
+                    </div>
+                </div>
+                <div class="expert-actions">
+                    <a href="@Url.Action("DatLich", "ChuyenGia", new { id = chuyenGia.MaChuyenGia })" class="btn btn-book">Đặt lịch</a>
+                    <a href="@Url.Action("ChiTietChuyenGia", "ChuyenGia", new { id = chuyenGia.MaChuyenGia })" class="btn btn-detail">Xem chi tiết</a>
+                </div>
+            </div>
+        }
+    </div>
+</div>

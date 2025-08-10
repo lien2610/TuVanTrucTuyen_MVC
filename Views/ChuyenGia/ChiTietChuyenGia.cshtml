@@ -1,0 +1,247 @@
+﻿@model TuVanTrucTuyen.Models.ChuyenGia
+
+@{
+    ViewData["Title"] = "Chi tiết chuyên gia";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var danhGias = ViewBag.DanhGias as List<TuVanTrucTuyen.Models.DanhGia>;
+    var averageRating = ViewBag.AverageRating ?? 0.0;
+    var reviewCount = ViewBag.ReviewCount ?? 0;
+}
+
+<div class="chitiet-container">
+    <div class="chitiet-header">
+        <div class="expert-image">
+            <img src="@Model.NguoiDung.AnhDaiDien" alt="Ảnh chuyên gia">
+        </div>
+        <div class="expert-info">
+            <h2>@Model.NguoiDung.Ten</h2>
+            <p><strong>Lĩnh vực:</strong> @Model.DichVu.TenDichVu</p>
+            <p><strong>Kinh nghiệm:</strong> @Model.KinhNghiem năm</p>
+            <p><strong>Đánh giá:</strong> <strong>@averageRating.ToString("0.0")</strong> ⭐ (@reviewCount đánh giá)</p>
+
+            <!-- Nút Nhắn tin & Đặt lịch -->
+            <div class="button-group">
+                <a href="@Url.Action("NhanTin", "TinNhan", new { id = Model.MaChuyenGia })" class="btn btn-primary">Nhắn Tin</a>
+                <a href="@Url.Action("DatLich", "ChuyenGia", new { id = Model.MaChuyenGia })" class="btn btn-success">Đặt Lịch</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="additional-info">
+        <div class="info-left">
+            <h3>Giới thiệu</h3>
+            <p>@Model.MoTa</p>
+            <h3>Lịch làm việc</h3>
+            <ul>
+                <li>Thứ 2 - Thứ 6: 08:00 - 17:00</li>
+                <li>Thứ 7: 08:00 - 12:00</li>
+            </ul>
+        </div>
+        <div class="info-right">
+            <h3>Giá dịch vụ:</h3>
+            <p>@Model.PhiTuVan</p>
+        </div>
+    </div>
+
+    <div class="reviews-section">
+        <h3>Chi tiết đánh giá từ khách hàng</h3>
+        @if (danhGias != null && danhGias.Count > 0)
+        {
+            @foreach (var danhGia in danhGias)
+            {
+                <div class="review-item">
+                    <strong>@(danhGia.TuVan?.NguoiDung?.Ten ?? "Không xác định")</strong> - <span>@danhGia.NgayDanhGia.ToString("dd/MM/yyyy")</span>
+                    <div class="stars">
+                        @for (int i = 1; i <= 5; i++)
+                        {
+                            <i class="fas fa-star @(i <= danhGia.SoSao ? "filled" : "")"></i>
+                        }
+                    </div>
+                    <p>@danhGia.BinhLuan</p>
+                </div>
+            }
+        }
+        else
+        {
+            <p>Không có đánh giá nào.</p>
+        }
+    </div>
+    <div style="margin-top: 20px;">
+        <a href="@Url.Action("Index", "ChuyenGia")" class="btn btn-secondary">⬅ Quay lại danh sách chuyên gia</a>
+    </div>
+    <!-- Nút Xem đánh giá -->
+    <div class="bottom-right">
+        <a href="@Url.Action("Index", "DanhGia", new { id = Model.MaChuyenGia })" class="btn btn-detail">Đánh giá</a>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $(".review-item .stars i").each(function () {
+                if ($(this).hasClass("filled")) {
+                    $(this).css("color", "#FFA500");
+                }
+            });
+        });
+    </script>
+}
+
+<style>
+    /* Giữ nguyên CSS của bạn, chỉ sửa lỗi cú pháp nhỏ */
+    .chitiet-container {
+        max-width: 1000px;
+        margin: auto;
+        padding: 20px;
+        background-color: #f9f9f9;
+        position: relative;
+    }
+
+    .chitiet-header {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        background: #e0f7fa;
+        padding: 20px;
+        border-radius: 10px;
+    }
+
+    .expert-image img {
+        width: 120px;
+        height: 120px;
+        border-radius: 10px;
+    }
+
+    .expert-info h2 {
+        margin: 0;
+        color: #007BFF;
+    }
+
+    .button-group {
+        display: flex;
+        gap: 10px;
+        margin-top: 10px;
+    }
+
+    .btn-primary, .btn-success, .btn-secondary {
+        padding: 10px 15px;
+        color: white;
+        border: none;
+        cursor: pointer;
+        border-radius: 5px;
+        text-decoration: none;
+    }
+
+    .btn-primary {
+        background: #007BFF;
+    }
+
+    .btn-success {
+        background: #28a745;
+    }
+
+    .btn-secondary {
+        background: #6c757d;
+    }
+
+    .btn-primary:hover {
+        background: #0056b3;
+    }
+
+    .btn-success:hover {
+        background: #218838;
+    }
+
+    .btn-secondary:hover {
+        background: #5a6268;
+    }
+
+    .additional-info {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 20px;
+        background: white;
+        padding: 15px;
+        border-radius: 8px;
+    }
+
+    .info-left, .info-right {
+        width: 48%;
+    }
+
+    .reviews-section {
+        margin-top: 20px;
+        background: white;
+        padding: 15px;
+        border-radius: 8px;
+    }
+
+        .reviews-section h3 {
+            margin-bottom: 10px;
+            border-bottom: 2px solid #007BFF;
+            padding-bottom: 5px;
+            color: #007BFF;
+        }
+
+    .review-item {
+        border-bottom: 1px solid #ddd;
+        padding: 10px 0;
+    }
+
+        .review-item .stars i {
+            color: #FFD700;
+        }
+
+    .filled {
+        color: #FFA500 !important;
+    }
+
+    .bottom-right {
+        position: absolute;
+        bottom: 20px;
+        right: 20px;
+    }
+
+    .btn-detail {
+        padding: 10px 15px;
+        background: #FF8C00;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        text-decoration: none;
+    }
+
+        .btn-detail:hover {
+            background: #d76a00;
+        }
+
+    @@media (max-width: 768px) {
+        .chitiet-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .additional-info {
+            flex-direction: column;
+        }
+
+        .info-left, .info-right {
+            width: 100%;
+        }
+
+        .button-group {
+            flex-direction: column;
+            width: 100%;
+        }
+
+        .btn-primary, .btn-success, .btn-secondary {
+            width: 100%;
+        }
+
+        .bottom-right {
+            position: static;
+            text-align: center;
+            margin-top: 20px;
+        }
+    }
+</style>

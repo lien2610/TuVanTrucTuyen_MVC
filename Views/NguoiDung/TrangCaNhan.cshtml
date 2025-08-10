@@ -1,0 +1,435 @@
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AskMe - Hỗ trợ khách hàng</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+    />
+    <style>
+        /* Định dạng chung */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #4dd0e1;
+    padding: 15px;
+}
+.logo {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+nav {
+    flex-grow: 1;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    align-items: center; /* Căn giữa theo chiều dọc */
+    justify-content: flex-end;
+    gap: 20px; /* Khoảng cách giữa các mục */
+}
+
+nav ul li {
+    display: flex;
+    align-items: center;
+}
+
+nav ul li a {
+    color: black;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    width: 250px;
+    height: 40px;
+    background-color: #fff;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    overflow: hidden;
+}
+
+.search-box input {
+    flex-grow: 1;
+    border: none;
+    outline: none;
+    padding: 0 10px;
+}
+
+.search-box button {
+    background-color: #fff;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+}
+
+.search-box button i {
+    font-size: 18px;
+    color: #050505;
+}
+
+.user-profile {
+    background-color: #666; /* Màu nền xám */
+    padding: 40px 0;
+}
+
+.container-intro {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.profile-info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+
+.info h3 {
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.info p {
+    color: white;
+    font-size: 16px;
+}
+
+.edit-info {
+    background-color: black;
+    color: white;
+    font-size: 16px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-left: 350px;
+}
+
+
+.profile-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.avatar img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover; /* Đảm bảo ảnh không bị méo */
+}
+
+.register-expert {
+    text-align: center;
+    padding: 50px 0;
+    background-color: #fff; /* Nền trắng */
+}
+
+.container-register {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.container-register h2 {
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.container-register p {
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+form {
+    display: flex;
+    flex-direction: column; /*sắp xếp các phần tử con theo chiều dọc*/
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+form div {
+    width: 100%;
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.container-register input {
+    flex: 1;
+    max-width: 500px;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+.container-register button {
+    background-color: black;
+    color: white;
+    font-size: 16px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+
+
+footer {
+    background: #4dd0e1;
+    padding: 15px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* Responsive - Thay đổi bố cục khi kích thước màn hình nhỏ hơn 768px */
+@@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .logo {
+        margin-bottom: 10px;
+    }
+    nav ul {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+
+    .container-intro {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+
+    .profile-info {
+        flex-direction: column;
+    }
+
+    .edit-info {
+        margin-left: 0;
+        margin-top: 10px;
+    }
+
+    .container-register input {
+        width: 90%;
+    }
+
+    form div {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+    </style>
+</head>
+
+    <header>
+        <div class="logo"><a href="@Url.Action("Index", "Home")" style="text-decoration: none; color: black;">AskMe</a></div>
+        <nav>
+            <ul>
+                <li><a href="@Url.Action("Index", "ChuyenGia")" style="text-decoration: none">Dịch vụ</a></li>
+                <li><a href="#">Tin nhắn</a></li>
+                <li>
+                    <div class="search-box">
+                        <input type="text" placeholder="Search Here What You Need..." />
+                        <button><i class="material-icons">search</i></button>
+                    </div>
+                </li>
+                @if (@Model != null)
+                {
+                    <li class="user-avatar">
+                        <div class="avatar">
+                            <a href="#" style="text-decoration: none; color: white" id="avatar-dropdown-toggle">
+                                <img src="~/Image/@Model.AnhDaiDien" alt="Avatar" />
+                            </a>
+                            <!-- Dropdown menu -->
+                            <ul class="dropdown-menu" id="avatar-dropdown">
+                                <li><a href="@Url.Action("TrangCaNhan", "NguoiDung")" style="text-decoration: none;">Trang cá nhân</a></li>
+                                @if (Model.VaiTro == "Admin")
+                                {
+                                    <li><a href="@Url.Action("TruyCapNhanh", "Admin")" style="text-decoration: none;">Trang quản trị</a></li>
+                                }
+                                <li><a href="@Url.Action("DangXuat", "NguoiDung")" style="text-decoration: none;">Đăng xuất</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                }
+                else
+                {
+                    <li><a href="@Url.Action("DangNhap", "NguoiDung")">Đăng nhập</a></li>
+                }
+
+                <!-- Đoạn mã này sẽ hiển thị ảnh đại diện của người dùng nếu họ đã đăng nhập, 
+                    nếu không sẽ hiển thị liên kết đến trang đăng nhập. -->
+            </ul>
+        </nav>
+    </header>
+    <body>
+    
+    <section class="user-profile">
+        <div class="container-intro">
+            <div class="profile-info">
+                <div class="avatar">
+                    <img src="~/Image/@Model.AnhDaiDien" alt="Avatar" />
+                </div>
+                <div class="info">
+                    <h3>@Model.Ten</h3>
+                    <p>@Model.MoTa</p>
+                    <p>Email: @Model.Email</p>
+                </div>
+                <div>
+                    <a class="edit-info" style="text-decoration: none;" asp-action="CapNhatThongTin" asp-route-id="@Model.MaNguoiDung">Sửa thông tin cá nhân</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="register-expert">
+        <div class="container-register">
+            <h2>Đăng ký trở thành chuyên gia</h2>
+            <p>Trở thành chuyên gia giúp bạn có thu nhập cao, 
+                thăng tiến dễ dàng, được công nhận trong ngành và mở rộng cơ hội kết nối. Bạn cũng có thể chia sẻ kiến thức,
+                 giúp đỡ người khác và chủ động trong công việc.</p>
+            <form id="expertForm">
+                <div>
+                    <input type="text" placeholder="Họ và tên" name="Ten"required>
+                    <input type="text" placeholder="Email" name="Email" required>
+                </div>
+                <div>
+                    <input type="text" placeholder="Chuyên môn" name="MoTa" required>
+                </div>
+                <div>
+                    <button type="submit">Đăng ký ngay</button>
+                </div>
+            </form>
+            <div id="expertMessage" style="margin-top: 10px; color: red;"></div>
+        </div>
+    </section>
+<script>
+    document.getElementById("expertForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const form = e.target;
+        const formData = new FormData(form);
+        const data = new URLSearchParams();
+        for (const pair of formData) {
+            data.append(pair[0], pair[1]);
+        }
+
+        fetch('@Url.Action("DangKyChuyenGia", "Home")', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded'
+            },
+            body: data
+        })
+        .then(res => res.json())
+        .then(result => {
+            const messageBox = document.getElementById("expertMessage");
+            messageBox.textContent = result.message;
+            messageBox.style.color = result.success ? "green" : "red";
+
+            if (result.success) form.reset();
+        })
+        .catch(error => {
+            document.getElementById("expertMessage").textContent = "Lỗi gửi yêu cầu: " + error.message;
+        });
+    });
+</script>
+
+</body>
+<footer>
+    <p>Kết nối với chúng tôi: lien@100219972@gmail.com</p>
+    <p>Theo dõi chúng tôi: consultingservices</p>
+</footer>
+
+</html>
+
+<style>
+    /* CSS cho menu dropdown */
+.user-avatar {
+    position: relative;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 40px; /* Đảm bảo menu xuất hiện dưới avatar */
+    right: 0;
+    background-color: #fff;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    list-style: none;
+    padding: 10px 0;
+    margin: 0;
+    border-radius: 6px;
+    width: 150px;
+}
+
+.dropdown-menu li {
+    padding: 10px;
+}
+
+.dropdown-menu li a {
+    color: black;
+    text-decoration: none;
+    display: block;
+    padding: 10px;
+}
+
+.dropdown-menu li a:hover {
+    background-color: #f1f1f1;
+}
+
+
+/* Hiển thị dropdown khi hover */
+.user-avatar:hover .dropdown-menu {
+    display: block;
+}
+.user-avatar .avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.user-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+</style>

@@ -1,0 +1,204 @@
+﻿@model List<TuVanTrucTuyen.Models.DanhGia>
+@using TuVanTrucTuyen.Models
+
+@{
+    ViewData["Title"] = "Đánh giá chuyên gia";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var chuyenGia = ViewBag.ChuyenGia as ChuyenGia;
+    var nguoiDung = chuyenGia?.NguoiDung;
+    var averageRating = (Model?.Any() == true) ? Model.Average(dg => dg.SoSao) : 0;
+}
+
+<style>
+    .container {
+        max-width: 800px;
+        margin: auto;
+        font-family: Arial, sans-serif;
+        padding: 20px;
+    }
+
+    .profile-section {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .profile-img {
+        width: 100px;
+        height: 100px;
+        object-fit: cover;
+        border-radius: 50%;
+    }
+
+    .review-section {
+        margin-top: 20px;
+        background: #e0e0e0;
+        padding: 20px;
+        border-radius: 10px;
+    }
+
+    .review-input {
+        width: 100%;
+        height: 80px;
+        padding: 10px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+        resize: vertical;
+    }
+
+    .btn-submit {
+        display: block;
+        margin-top: 10px;
+        padding: 10px 15px;
+        background: #0099cc;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    .review-item {
+        background: white;
+        padding: 10px;
+        margin-top: 10px;
+        border-radius: 5px;
+        box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .back-button-container {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: 40px;
+    }
+
+    .btn-back {
+        padding: 10px 20px;
+        background-color: #ccc;
+        color: #333;
+        text-decoration: none;
+        border-radius: 8px;
+        transition: background 0.3s;
+        font-size: 16px;
+    }
+
+        .btn-back:hover {
+            background-color: #999;
+        }
+
+    @@media (max-width: 600px) {
+        .profile-section
+
+    {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .profile-img {
+        width: 80px;
+        height: 80px;
+    }
+
+    .btn-back {
+        width: 100%;
+        text-align: center;
+    }
+
+    .back-button-container {
+        justify-content: center;
+    }
+
+    }
+</style>
+
+<div class="container">
+
+   
+
+    <div class="profile-section">
+        <img src="@(nguoiDung?.AnhDaiDien ?? "/images/default-avatar.png")" alt="Ảnh Chuyên Gia" class="profile-img">
+
+        <div>
+            <h2>@(nguoiDung?.Ten ?? "Chưa cập nhật")</h2>
+            <p><strong>Kinh nghiệm:</strong> @(chuyenGia?.KinhNghiem ?? "Chưa cập nhật")</p>
+            <p><strong>Mô tả:</strong> @(chuyenGia?.MoTa ?? "Chưa cập nhật")</p>
+            <p><strong>Phí tư vấn:</strong> @(chuyenGia != null ? chuyenGia.PhiTuVan.ToString("N0") + " VNĐ" : "Không xác định")</p>
+            <p><strong>Đánh Giá Trung Bình:</strong> <span style="color: #f39c12;">@averageRating.ToString("0.0") ⭐</span></p>
+        </div>
+    </div>
+
+    <div class="review-section">
+        <h3>Đánh giá chuyên gia:</h3>
+        <input type="hidden" id="maTuVan" value="@(Model.FirstOrDefault()?.MaTuVan ?? 0)" />
+        <input type="number" id="soSao" min="1" max="5" placeholder="Số sao (1-5)" required />
+        <textarea id="binhLuan" placeholder="Viết đánh giá..." class="review-input"></textarea>
+        <button class="btn-submit" id="btnDanhGia">Gửi đánh giá</button>
+    </div>
+
+    <div class="review-section">
+        <h3>Đánh giá từ người dùng khác:</h3>
+        <div class="reviews">
+            @if (Model != null && Model.Any())
+            {
+                @foreach (var danhGia in Model)
+                {
+                    var nguoiDanhGia = danhGia.TuVan?.NguoiDung;
+                    <div class="review-item">
+                        @{
+                            var tenNguoiDung = danhGia.TuVan?.NguoiDung?.Ten ?? "Người dùng ẩn danh";
+                        }
+                        <strong>@tenNguoiDung</strong>
+
+                        - ⭐ @danhGia.SoSao
+                        <p>@(string.IsNullOrWhiteSpace(danhGia.BinhLuan) ? "Không có bình luận" : danhGia.BinhLuan)</p>
+                        <small>@danhGia.NgayDanhGia.ToString("dd/MM/yyyy")</small>
+                    </div>
+                }
+            }
+            else
+            {
+                <p>Chưa có đánh giá nào.</p>
+            }
+        </div>
+    </div>
+    <div class="back-button-container">
+        <a href="/ChuyenGia/ChiTietChuyenGia/@chuyenGia.MaChuyenGia" class="btn-back">← Quay về chi tiết chuyên gia</a>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        var btnDanhGia = document.getElementById("btnDanhGia");
+
+        btnDanhGia.addEventListener("click", function (event) {
+            event.preventDefault();
+
+            var maTuVan = document.getElementById("maTuVan").value;
+            var soSao = parseInt(document.getElementById("soSao").value);
+            var binhLuan = document.getElementById("binhLuan").value.trim();
+
+            if (!maTuVan || isNaN(soSao) || soSao < 1 || soSao > 5) {
+                alert("Vui lòng nhập số sao hợp lệ từ 1 đến 5.");
+                return;
+            }
+
+            fetch("/DanhGia/Create", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded",
+                },
+                body: `maTuVan=${encodeURIComponent(maTuVan)}&soSao=${encodeURIComponent(soSao)}&binhLuan=${encodeURIComponent(binhLuan)}`
+            })
+            .then(response => response.json())
+            .then(data => {
+                alert(data.message);
+                location.reload();
+            })
+            .catch(error => {
+                console.error("Lỗi:", error);
+                alert("Có lỗi xảy ra khi gửi đánh giá.");
+            });
+        });
+    });
+</script>

@@ -1,0 +1,67 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@model TuVanTrucTuyen.Models.NguoiDung
+@{
+    var isAjax = Context.Request.Headers["X-Requested-With"] == "XMLHttpRequest";
+    Layout = isAjax ? null : "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+<style>
+    .user-detail-container {
+        display: flex;
+        gap: 30px;
+        padding: 20px;
+    }
+
+    .user-avatar {
+        flex: 0 1 auto;
+        text-align: center;
+        background-color: #f2f2f2;
+        padding: 20px;
+        border-radius: 10px;
+    }
+
+    .user-avatar img {
+        width: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    .user-avatar h3 {
+        margin-top: 15px;
+    }
+
+    .user-info {
+        flex: 1;
+        background-color: #f9f9f9;
+        border-radius: 10px;
+        padding: 20px;
+    }
+
+    .user-info p {
+        margin: 10px 0;
+        font-size: 16px;
+    }
+
+    .user-info p span {
+        font-weight: bold;
+        display: inline-block;
+        
+    }
+</style>
+
+<div class="user-detail-container">
+    <div class="user-avatar">
+        <img src="@Model.AnhDaiDien" alt="Ảnh đại diện" />
+        <h3>@Model.Ten</h3>
+    </div>
+    <div class="user-info">
+        <p><span>Mã người dùng:</span> @Model.MaNguoiDung</p>
+        <p><span>Email:</span> @Model.Email</p>
+        <p><span>SĐT:</span> @Model.SDT</p>
+        <p><span>Vai trò:</span> @Model.VaiTro</p>
+        <p><span>Mô tả:</span> @Model.MoTa</p>
+        <p><span>Mật khẩu:</span> @Model.MatKhau</p>
+        
+    </div>
+</div>

@@ -1,0 +1,196 @@
+@{
+    Layout = null;
+}
+
+<style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1000px;
+            margin: auto;
+            background: white;
+            padding: 50px;
+        }
+
+        .left, .right {
+            width: 50%;
+        }
+
+        .left {
+            padding-right: 20px;
+        }
+
+        .right {
+            padding-left: 20px;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #4dd0e1;
+            padding: 15px;
+        }
+        .logo {
+            font-size: 20px;
+            font-weight: bold;
+        }
+        nav ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+        }
+        nav ul li {
+            margin-left: 15px;
+        }
+        nav ul li a {
+            text-decoration: none;
+            color: black;
+        }
+        main {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 50px;
+        }
+        .form-container {
+            width: 50%;
+        }
+        .form-container h1 {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .form-container p {
+            color: gray;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+        label {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .password-info {
+            font-size: 12px;
+            color: gray;
+            margin-bottom: 10px;
+        }
+        .buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button[type="button"] {
+            background: white;
+            border: 1px solid black;
+        }
+        button[type="submit"] {
+            background: black;
+            color: white;
+        }
+        footer {
+            background: #4dd0e1;
+            padding: 15px;
+            text-align: center;
+            margin-top: 20px;
+        }
+        @@media (max-width: 768px) {
+        .container {
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        .left, .right {
+            width: 100%;
+            padding: 0;
+        }
+
+        .d-flex {
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .d-flex button, .d-flex a {
+            width: 100%;
+            text-align: center;
+        }
+    }
+    </style>
+<header>
+    <div class="logo"><a href="@Url.Action("Index", "Home")" style="text-decoration: none; color: black;">AskMe</a></div>
+    <nav>
+        <ul>
+            <li><a href="@Url.Action("Index", "Home")">Trang chủ</a></li>
+            <li><a href="@Url.Action("Index", "ChuyenGia")">Dịch vụ</a></li>
+            <li><a href="@Url.Action("Index", "HoTroKhachHang")">Liên hệ</a></li>
+        </ul>
+    </nav>
+</header>
+<body>
+<div class="container">
+    <div class="left">
+        <h1>Đăng ký người dùng</h1>
+        <p>Tạo một tài khoản để truy cập trang tư vấn dịch vụ online</p>
+    </div>
+    <div class="right">
+        <form asp-action="DangKy" method="post">
+            <div class="mb-3">
+                <label class="form-label">Tên người dùng</label>
+                <input type="text" name="Name" value="@ViewBag.Name" class="form-control" placeholder="Nhập tên của bạn" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" name="Email" value="@ViewBag.Email" class="form-control" placeholder="Nhập email" required>
+                <span class="text-danger">@Html.ValidationMessage("Email")</span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Mật khẩu</label>
+                <input type="password" name="Password" class="form-control" placeholder="Nhập mật khẩu" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Xác nhận mật khẩu</label>
+                <input type="password" name="ConfirmPassword" class="form-control" placeholder="Nhập lại mật khẩu" required>
+                <span class="text-danger">@Html.ValidationMessage("ConfirmPassword")</span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">VerifyKey</label>
+                <input type="text" name="VerifyKey" class="form-control" placeholder="Nhập VerifyKey" required />
+                <span class="text-danger">@Html.ValidationMessage("VerifyKey")</span>
+            </div>
+
+            <div class="d-flex justify-content-between">
+                <button><a asp-action="DangNhap" class="btn btn-secondary">Đăng nhập</a></button>
+                <button type="submit" class="btn btn-primary">Đăng ký</button>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+<footer>
+        <p>Kết nối với chúng tôi: lien@100219972@gmail.com</p>
+        <p>Theo dõi chúng tôi: consultingservices</p>
+</footer>

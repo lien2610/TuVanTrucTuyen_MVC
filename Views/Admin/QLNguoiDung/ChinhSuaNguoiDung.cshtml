@@ -1,0 +1,117 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@model TuVanTrucTuyen.Models.NguoiDung
+@{
+    var isAjax = Context.Request.Headers["X-Requested-With"] == "XMLHttpRequest";
+    Layout = isAjax ? null : "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+<style>
+    .edit-user-container {
+        max-width: 600px;
+        margin: 40px auto;
+        background-color: #f9f9f9;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+        .edit-user-container h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        .edit-user-container label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #444;
+        }
+
+        .edit-user-container input,
+        .edit-user-container textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        .edit-user-container textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .edit-user-container button {
+            width: 100%;
+            padding: 12px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .edit-user-container button:hover {
+            background-color: #218838;
+        }
+</style>
+
+<div class="edit-user-container">
+    <h2>Chỉnh sửa người dùng</h2>
+
+    <form asp-action="ChinhSuaNguoiDung" method="post">
+        <input type="hidden" asp-for="MaNguoiDung" />
+
+        <div>
+            <label asp-for="Ten"></label>
+            <input asp-for="Ten" />
+            <span asp-validation-for="Ten" class="text-danger"></span>
+        </div>
+
+        <div>
+            <label asp-for="Email"></label>
+            <input asp-for="Email" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <div>
+            <label asp-for="SDT"></label>
+            <input asp-for="SDT" />
+            <span asp-validation-for="SDT" class="text-danger"></span>
+        </div>
+
+        <div>
+            <label asp-for="VaiTro"></label>
+            <input asp-for="VaiTro" />
+            <span asp-validation-for="VaiTro" class="text-danger"></span>
+        </div>
+
+        <div>
+            <label asp-for="MatKhau"></label>
+            <input asp-for="MatKhau" type="password" />
+            <span asp-validation-for="MatKhau" class="text-danger"></span>
+        </div>
+
+        <div>
+            <label asp-for="MoTa"></label>
+            <textarea asp-for="MoTa"></textarea>
+            <span asp-validation-for="MoTa" class="text-danger"></span>
+        </div>
+
+        <div>
+            <label asp-for="AnhDaiDien"></label>
+            <input asp-for="AnhDaiDien" />
+            <span asp-validation-for="AnhDaiDien" class="text-danger"></span>
+        </div>
+
+        <button type="submit">Lưu thay đổi</button>
+    </form>
+    @section Scripts {
+        <partial name="_ValidationScriptsPartial" />
+    }
+</div>

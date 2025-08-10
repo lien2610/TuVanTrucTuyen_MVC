@@ -1,0 +1,20 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    var isAjax = Context.Request.Headers["X-Requested-With"] == "XMLHttpRequest";
+    Layout = isAjax ? null : "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+<style>
+    .quick-access-card h2 {
+        text-align: center;
+    }
+
+    .quick-access-card h2 {
+        text-align: center;
+    }
+</style>
+<div class="quick-access-card">
+    <h2 class="mb-3">HỖ TRỢ KHÁCH HÀNG</h2>
+    <p>Đây là giao diện hỗ trợ khách hàng.</p>
+</div>

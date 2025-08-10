@@ -1,0 +1,360 @@
+@model TuVanTrucTuyen.Models.NguoiDung
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AskMe - Hỗ trợ khách hàng</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+    />
+    <style>
+        /* Định dạng chung */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #4dd0e1;
+    padding: 15px;
+}
+.logo {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+nav {
+    flex-grow: 1;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    align-items: center; /* Căn giữa theo chiều dọc */
+    justify-content: flex-end;
+    gap: 20px; /* Khoảng cách giữa các mục */
+}
+
+nav ul li {
+    display: flex;
+    align-items: center;
+}
+
+nav ul li a {
+    color: black;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    width: 250px;
+    height: 40px;
+    background-color: #fff;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    overflow: hidden;
+}
+
+.search-box input {
+    flex-grow: 1;
+    border: none;
+    outline: none;
+    padding: 0 10px;
+}
+
+.search-box button {
+    background-color: #fff;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+}
+
+.search-box button i {
+    font-size: 18px;
+    color: #050505;
+}
+
+
+.edit-profile {
+    text-align: center;
+    padding: 50px 0;
+    background-color: #fff; /* Nền trắng */
+}
+
+.container-edit {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.container-edit h2 {
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.container-edit p {
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+form {
+    display: flex;
+    flex-direction: column; /*sắp xếp các phần tử con theo chiều dọc*/
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+form div {
+    width: 100%;
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.container-edit input {
+    flex: 1;
+    max-width: 500px;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+.container-edit button {
+    background-color: black;
+    color: white;
+    font-size: 16px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.avatar img {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    object-fit: cover; /* Đảm bảo ảnh không bị méo */
+}
+
+footer {
+    background: #4dd0e1;
+    padding: 15px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* Responsive - Thay đổi bố cục khi kích thước màn hình nhỏ hơn 768px */
+@@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .logo {
+        margin-bottom: 10px;
+    }
+    nav ul {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+
+    .search-box {
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    .container-edit {
+        padding: 20px;
+    }
+
+    .container-edit h2 {
+        font-size: 24px;
+    }
+
+    .container-edit input {
+        max-width: 100%;
+    }
+
+    footer {
+        font-size: 14px;
+    }
+}
+
+    /* CSS cho menu dropdown */
+.user-avatar {
+    position: relative;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 40px; /* Đảm bảo menu xuất hiện dưới avatar */
+    right: 0;
+    background-color: #fff;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    list-style: none;
+    padding: 10px 0;
+    margin: 0;
+    border-radius: 6px;
+    width: 150px;
+}
+
+.dropdown-menu li {
+    padding: 10px;
+}
+
+.dropdown-menu li a {
+    color: black;
+    text-decoration: none;
+    display: block;
+    padding: 10px;
+}
+
+.dropdown-menu li a:hover {
+    background-color: #f1f1f1;
+}
+
+
+/* Hiển thị dropdown khi hover */
+.user-avatar:hover .dropdown-menu {
+    display: block;
+}
+.user-avatar .avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.user-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+    </style>
+</head>
+
+    <header>
+        <div class="logo"><a href="@Url.Action("Index", "Home")" style="text-decoration: none; color: black;">AskMe</a></div>
+        <nav>
+            <ul>
+                <li><a href="@Url.Action("Index", "ChuyenGia")" style="text-decoration: none">Dịch vụ</a></li>
+                <li><a href="#">Tin nhắn</a></li>
+                <li>
+                    <div class="search-box">
+                        <input type="text" placeholder="Search Here What You Need..." />
+                        <button><i class="material-icons">search</i></button>
+                    </div>
+                </li>
+                @if (@Model != null)
+                {
+                    <li class="user-avatar">
+                        <div class="avatar">
+                            <a href="#" style="text-decoration: none; color: white" id="avatar-dropdown-toggle">
+                                <img src="~/Image/@Model.AnhDaiDien" alt="Avatar" />
+                            </a>
+                            <!-- Dropdown menu -->
+                            <ul class="dropdown-menu" id="avatar-dropdown">
+                                <li><a href="@Url.Action("TrangCaNhan", "NguoiDung")" style="text-decoration: none;">Trang cá nhân</a></li>
+                                @if (Model.VaiTro == "Admin")
+                                {
+                                    <li><a href="@Url.Action("TruyCapNhanh", "Admin")" style="text-decoration: none;">Trang quản trị</a></li>
+                                }
+                                <li><a href="@Url.Action("DangXuat", "NguoiDung")" style="text-decoration: none;">Đăng xuất</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                }
+                else
+                {
+                    <li><a href="@Url.Action("DangNhap", "NguoiDung")">Đăng nhập</a></li>
+                }
+
+                <!-- Đoạn mã này sẽ hiển thị ảnh đại diện của người dùng nếu họ đã đăng nhập, 
+                    nếu không sẽ hiển thị liên kết đến trang đăng nhập. -->
+            </ul>
+        </nav>
+    </header>
+    <body>
+    
+    <section class="edit-profile">
+        <div class="container-edit">
+            <h2>Sửa thông tin cá nhân</h2>
+            <form asp-action="CapNhatThongTin" asp-controller="NguoiDung" method="post" enctype="multipart/form-data">
+                <div>
+                    <label for="Ten">Họ tên</label>
+                    <input asp-for="Ten" />
+                    <label for="Email">Email</label>
+                    <input asp-for="Email" readonly />
+                </div>
+                <div>
+                    <label for="SDT">Số điện thoại</label>
+                    <input asp-for="SDT" />
+                    <label>Mô tả</label>
+                    <input asp-for="MoTa"></input>
+                </div>
+                
+                <h4>Đổi mật khẩu</h4>
+                <div>
+                    <label>Mật khẩu hiện tại</label>
+                    <input type="password" name="MatKhauCu" />
+                    <label>Mật khẩu mới</label>
+                    <input type="password" name="MatKhauMoi" />
+                </div>
+                <div>
+                    <label>Xác nhận mật khẩu mới</label>
+                    <input type="password" name="XacNhanMatKhauMoi" />
+                </div>
+
+                <h4>Đổi Ảnh đại diện</h4>
+                <div>
+                    <label for="anhMoi">Ảnh đại diện</label>
+                    <input type="file" name="anhMoi" id="anhMoi"/>
+                    <div class="avatar">
+                        <img src="~/Image/@Model.AnhDaiDien" alt="Ảnh đại diện" style="width: 150px; height: 150px; object-fit: cover; border-radius: 50%;" />                    
+                    </div>               
+                </div>
+                <div>
+                    <button type="submit">Lưu</button>
+                    <button><a href="@Url.Action("TrangCaNhan", "NguoiDung")" style="text-decoration: none; color: white">Hủy</a></button>
+
+                </div>
+            </form>
+            @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+            {
+                <div class="text-danger">@error.ErrorMessage</div>
+            }
+        </div>
+    </section>
+</body>
+<footer>
+    <p>Kết nối với chúng tôi: lien@100219972@gmail.com</p>
+    <p>Theo dõi chúng tôi: consultingservices</p>
+</footer>
+
+</html>
+

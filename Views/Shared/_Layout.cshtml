@@ -1,0 +1,173 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - TuVanTrucTuyen</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/TuVanTrucTuyen.styles.css" asp-append-version="true" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"> <!-- Thêm icon -->
+    <style>
+        /* CSS Tìm kiếm và Avatar */
+        .search-box {
+            display: flex;
+            align-items: center;
+        }
+
+            .search-box input {
+                width: 200px;
+                border-radius: 20px;
+                padding: 5px 15px;
+            }
+
+            .search-box button {
+                background-color: white;
+                border: none;
+                margin-left: 5px;
+                border-radius: 50%;
+                padding: 6px;
+                cursor: pointer;
+            }
+
+                .search-box button i {
+                    font-size: 20px;
+                    color: #333;
+                }
+
+        .user-avatar {
+            list-style: none;
+            position: relative;
+        }
+
+        .avatar img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 48px;
+            right: 0;
+            background-color: white;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            list-style: none;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        .user-avatar:hover .dropdown-menu {
+            display: block;
+        }
+
+        .dropdown-menu li {
+            padding: 5px 10px;
+        }
+
+            .dropdown-menu li a {
+                color: #000;
+            }
+
+                .dropdown-menu li a:hover {
+                    color: #007bff;
+                }
+    </style>
+</head>
+<body>
+    <header style="background-color: #5fd0e0; padding: 15px 0;">
+        <div class="container d-flex justify-content-between align-items-center">
+            <!-- Logo và tên -->
+            <div class="d-flex align-items-center">
+                <h1 style="color: black; font-size: 24px; margin: 0;"><a href="@Url.Action("Index", "Home")" style="text-decoration: none; color: black;">AskMe</a></h1>
+            </div>
+
+            <!-- Menu điều hướng -->
+            <nav class="d-none d-md-flex">
+                <a href="@Url.Action("Index", "ChuyenGia")"  class="text-dark me-4 text-decoration-none fw-semibold">Dịch vụ</a>
+                <a href="/TinNhan" class="text-dark text-decoration-none fw-semibold">Tin nhắn</a>
+            </nav>
+
+            <!-- Tìm kiếm + avatar -->
+            <div class="d-flex align-items-center">
+                <div class="search-wrapper">
+                    <input type="text" placeholder="Search Here What You Need..." />
+                    <button type="submit">
+                        <i class="material-icons">search</i>
+                    </button>
+                </div>
+
+                @if (@Model != null)
+                {
+                    <li class="user-avatar">
+                        <div class="avatar">
+                            <a href="#" style="text-decoration: none; color: white" id="avatar-dropdown-toggle">
+                                <img src="~/Image/default.jpg" alt="Avatar" />
+                            </a>
+                            <ul class="dropdown-menu" id="avatar-dropdown">
+                                <li><a href="@Url.Action("TrangCaNhan", "NguoiDung")">Trang cá nhân</a></li>
+                                <li><a href="@Url.Action("DangXuat", "NguoiDung")">Đăng xuất</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                }
+                else
+                {
+                    <li><a href="@Url.Action("DangNhap", "NguoiDung")">Đăng nhập</a></li>
+                }
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2025 - TuVanTrucTuyen - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+    <style>
+        .search-wrapper {
+            position: relative;
+            width: 300px;
+            border-radius: 25px;
+            background-color: white;
+            box-shadow: 0 0 3px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            padding: 5px 15px;
+        }
+
+            .search-wrapper input {
+                border: none;
+                outline: none;
+                flex: 1;
+                font-size: 14px;
+                background: transparent;
+            }
+
+            .search-wrapper button {
+                background: none;
+                border: none;
+                outline: none;
+                cursor: pointer;
+            }
+
+            .search-wrapper i.material-icons {
+                font-size: 20px;
+                color: black;
+            }
+
+    </style>
+</body>
+</html>

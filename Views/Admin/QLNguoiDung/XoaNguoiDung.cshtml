@@ -1,0 +1,34 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@model TuVanTrucTuyen.Models.NguoiDung
+
+@{
+    var isAjax = Context.Request.Headers["X-Requested-With"] == "XMLHttpRequest";
+    Layout = isAjax ? null : "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="card border-danger">
+        <div class="card-header bg-danger text-white">
+            <h4>Xác nhận xóa người dùng</h4>
+        </div>
+        <div class="card-body">
+            <p class="lead">Bạn có chắc chắn muốn xóa người dùng <strong>@Model.Ten</strong> (ID: @Model.MaNguoiDung)?</p>
+
+            <form asp-action="XoaNguoiDung" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="MaNguoiDung" />
+
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-danger" onclick="return confirm('Bạn có chắc chắn muốn xóa người dùng này không?');">
+                        <i class="bi bi-trash"></i> Xác nhận xóa
+                    </button>
+                    <a asp-action="QuanLyNguoiDung" class="btn btn-secondary">
+                        <i class="bi bi-x-circle"></i> Hủy
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
